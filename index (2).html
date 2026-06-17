@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CardCraft Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ===== ROOT ===== */
+:root {
+  --bg: #0d0d14;
+  --surface: #16161f;
+  --surface2: #1e1e2e;
+  --border: #2a2a3e;
+  --accent: #a78bfa;
+  --accent2: #f472b6;
+  --accent3: #34d399;
+  --gold: #fbbf24;
+  --text: #e8e8f0;
+  --muted: #6b6b8a;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ===== ANIMATED BACKGROUND ===== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 20%, rgba(167,139,250,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(244,114,182,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(52,211,153,0.04) 0%, transparent 60%);
+  z-index: -1;
+  animation: bgPulse 8s ease-in-out infinite alternate;
+}
+@keyframes bgPulse {
+  0% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+/* ===== FLOATING ORBS ===== */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: -1;
+  animation: float 10s ease-in-out infinite alternate;
+}
+.orb1 { width: 400px; height: 400px; background: rgba(167,139,250,0.08); top: -100px; left: -100px; animation-duration: 12s; }
+.orb2 { width: 300px; height: 300px; background: rgba(244,114,182,0.07); bottom: -80px; right: -80px; animation-duration: 9s; animation-delay: -3s; }
+.orb3 { width: 200px; height: 200px; background: rgba(52,211,153,0.06); top: 50%; left: 60%; animation-duration: 15s; animation-delay: -6s; }
+@keyframes float {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, 40px) scale(1.1); }
+}
+
+/* ===== NAV ===== */
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 3rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(13,13,20,0.85);
+  backdrop-filter: blur(20px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  animation: slideDown 0.6s ease;
+}
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.7rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.02em;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transform: scaleX(0);
+  transition: transform 0.3s;
+  border-radius: 2px;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+/* ===== HERO ===== */
+.hero {
+  text-align: center;
+  padding: 6rem 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(167,139,250,0.1);
+  border: 1px solid rgba(167,139,250,0.3);
+  color: var(--accent);
+  padding: 0.45rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  animation: fadeUp 0.8s ease 0.2s both;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.8s ease 0.4s both;
+}
+.hero h1 .grad {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero p {
+  color: var(--muted);
+  font-size: 1.15rem;
+  max-width: 540px;
+  margin: 0 auto 3rem;
+  line-height: 1.8;
+  animation: fadeUp 0.8s ease 0.6s both;
+}
+@keyframes fadeUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ===== PATH BUTTONS ===== */
+.path-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 5rem;
+  animation: fadeUp 0.8s ease 0.8s both;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: white;
+  text-decoration: none;
+  padding: 1rem 2.2rem;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 24px rgba(167,139,250,0.3);
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(167,139,250,0.45); }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: transparent;
+  color: var(--text);
+  text-decoration: none;
+  padding: 1rem 2.2rem;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.btn-secondary:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+/* ===== STATS ===== */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  padding: 2.5rem 2rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 5rem;
+  flex-wrap: wrap;
+}
+.stat { text-align: center; animation: fadeUp 0.8s ease 1s both; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.stat-label { color: var(--muted); font-size: 0.82rem; margin-top: 0.3rem; }
+
+/* ===== SECTION TITLE ===== */
+.section-title {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding: 0 2rem;
+}
+.section-title h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 0.6rem;
+}
+.section-title p { color: var(--muted); font-size: 0.95rem; }
+
+/* ===== CATEGORY TABS ===== */
+.tabs-wrap {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+  padding: 0 2rem;
+}
+.tab-link {
+  display: inline-block;
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 0.55rem 1.3rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.25s;
+}
+.tab-link:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* ===== TEMPLATES GRID ===== */
+.templates-section {
+  max-width: 1200px;
+  margin: 0 auto 6rem;
+  padding: 0 2rem;
+}
+.category-group { margin-bottom: 4rem; }
+.category-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.category-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ===== TEMPLATE CARD ===== */
+.t-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  text-decoration: none;
+  display: block;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  animation: fadeUp 0.6s ease both;
+}
+.t-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 40px rgba(167,139,250,0.15);
+}
+.t-card:nth-child(1) { animation-delay: 0.1s; }
+.t-card:nth-child(2) { animation-delay: 0.2s; }
+.t-card:nth-child(3) { animation-delay: 0.3s; }
+.t-preview {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.t-preview::after {
+  content: '✏️ Click to Edit';
+  position: absolute;
+  inset: 0;
+  background: rgba(167,139,250,0.92);
+  color: white;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+  backdrop-filter: blur(4px);
+}
+.t-card:hover .t-preview::after { opacity: 1; }
+.t-info {
+  padding: 1rem 1.3rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.t-info h3 { font-size: 0.9rem; font-weight: 600; }
+.t-badge {
+  font-size: 0.72rem;
+  color: var(--accent);
+  background: rgba(167,139,250,0.1);
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(167,139,250,0.2);
+}
+
+/* ===== PREVIEW BACKGROUNDS ===== */
+.bg-bc1 {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  position: relative;
+  overflow: hidden;
+}
+.bg-bc1::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(255,255,255,0.15) 0%, transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 40%);
+}
+.bg-bc1::after {
+  content: '◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆';
+  position: absolute;
+  bottom: 10px; left: 0; right: 0;
+  text-align: center;
+  font-size: 0.5rem;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 0.5rem;
+}
+
+.bg-bc2 {
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  position: relative;
+  overflow: hidden;
+}
+.bg-bc2::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(167,139,250,0.25) 0%, transparent 50%),
+    radial-gradient(circle at 70% 70%, rgba(244,114,182,0.15) 0%, transparent 50%);
+}
+
+.bg-bc3 {
+  background: linear-gradient(135deg, #d4a574, #c17f4d, #a0522d);
+  position: relative;
+  overflow: hidden;
+}
+.bg-bc3::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(255,255,255,0.2) 0%, transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(0,0,0,0.1) 0%, transparent 40%),
+    repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,255,255,0.03) 20px, rgba(255,255,255,0.03) 40px);
+}
+
+.bg-bd1 {
+  background: linear-gradient(135deg, #1a0030, #3d0066, #6600cc, #3d0066, #1a0030);
+  position: relative;
+  overflow: hidden;
+}
+.bg-bd1::before {
+  content: '🎉 🎊 🎈 🎉 🎊 🎈 🎉 🎊 🎈';
+  position: absolute;
+  top: 12px; left: 0; right: 0;
+  text-align: center;
+  font-size: 1rem;
+  opacity: 0.3;
+  letter-spacing: 0.3rem;
+}
+.bg-bd1::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255,100,200,0.2) 0%, transparent 60%),
+    radial-gradient(circle at 10% 90%, rgba(100,50,255,0.3) 0%, transparent 40%);
+}
+
+.bg-bd2 {
+  background: linear-gradient(135deg, #0d0500, #2a1000, #1a0a00);
+  position: relative;
+  overflow: hidden;
+}
+.bg-bd2::before {
+  content: '✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦';
+  position: absolute;
+  top: 12px; left: 0; right: 0;
+  text-align: center;
+  font-size: 0.65rem;
+  color: rgba(251,191,36,0.3);
+  letter-spacing: 0.6rem;
+}
+.bg-bd2::after {
+  content: '✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦';
+  position: absolute;
+  bottom: 12px; left: 0; right: 0;
+  text-align: center;
+  font-size: 0.65rem;
+  color: rgba(251,191,36,0.3);
+  letter-spacing: 0.6rem;
+}
+
+.bg-rv1 {
+  background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+  position: relative;
+  overflow: hidden;
+}
+.bg-rv1::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(108,99,255,0.3) 0%, transparent 50%),
+    radial-gradient(circle at 20% 80%, rgba(167,139,250,0.15) 0%, transparent 50%);
+}
+
+.bg-ei1 {
+  background: linear-gradient(160deg, #020e06, #041a0a, #062010);
+  position: relative;
+  overflow: hidden;
+}
+.bg-ei1::before {
+  content: '☽ ✦ ☾ ✦ ☽ ✦ ☾ ✦ ☽ ✦ ☾';
+  position: absolute;
+  top: 10px; left: 0; right: 0;
+  text-align: center;
+  font-size: 0.7rem;
+  color: rgba(52,211,153,0.25);
+  letter-spacing: 0.5rem;
+}
+.bg-ei1::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(52,211,153,0.08) 0%, transparent 60%),
+    radial-gradient(circle at 10% 10%, rgba(251,191,36,0.05) 0%, transparent 40%);
+}
+
+.bg-ei2 {
+  background: linear-gradient(160deg, #050210, #0d0820, #100a30);
+  position: relative;
+  overflow: hidden;
+}
+.bg-ei2::before {
+  content: '🌙 ✦ 🌙 ✦ 🌙 ✦ 🌙 ✦ 🌙';
+  position: absolute;
+  top: 10px; left: 0; right: 0;
+  text-align: center;
+  font-size: 0.7rem;
+  opacity: 0.25;
+  letter-spacing: 0.4rem;
+}
+.bg-ei2::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(167,139,250,0.1) 0%, transparent 60%);
+}
+
+.bg-ty1 {
+  background: linear-gradient(135deg, #010a14, #021428, #031e3c);
+  position: relative;
+  overflow: hidden;
+}
+.bg-ty1::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(96,165,250,0.12) 0%, transparent 50%),
+    radial-gradient(circle at 70% 60%, rgba(147,197,253,0.08) 0%, transparent 50%);
+}
+.bg-ty1::after {
+  content: '💙 ✦ 💙 ✦ 💙 ✦ 💙 ✦ 💙';
+  position: absolute;
+  bottom: 10px; left: 0; right: 0;
+  text-align: center;
+  font-size: 0.65rem;
+  opacity: 0.2;
+  letter-spacing: 0.4rem;
+}
+
+.bg-ty2 {
+  background: linear-gradient(135deg, #0d0400, #1a0800, #261000);
+  position: relative;
+  overflow: hidden;
+}
+.bg-ty2::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(251,191,36,0.1) 0%, transparent 50%),
+    radial-gradient(circle at 70% 70%, rgba(251,191,36,0.06) 0%, transparent 50%);
+}
+.bg-ty2::after {
+  content: '🌟 ✦ 🌟 ✦ 🌟 ✦ 🌟 ✦ 🌟';
+  position: absolute;
+  bottom: 10px; left: 0; right: 0;
+  text-align: center;
+  font-size: 0.65rem;
+  opacity: 0.2;
+  letter-spacing: 0.4rem;
+}
+
+/* ===== EDITOR PAGE ===== */
+.editor-page {
+  display: none;
+  min-height: 100vh;
+  padding: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.editor-page:target { display: block; }
+.editor-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.back-btn:hover { color: var(--accent); }
+.editor-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 800; }
+.editor-hint {
+  background: rgba(167,139,250,0.08);
+  border: 1px solid rgba(167,139,250,0.2);
+  border-radius: 12px;
+  padding: 0.9rem 1.3rem;
+  font-size: 0.85rem;
+  color: var(--accent);
+  margin-bottom: 2rem;
+}
+.editor-canvas {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+.editor-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.btn-print {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--accent3);
+  color: #0d0d14;
+  text-decoration: none;
+  padding: 0.85rem 1.8rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: opacity 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+.btn-print:hover { opacity: 0.85; transform: translateY(-2px); }
+.btn-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: transparent;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.85rem 1.8rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  transition: border-color 0.2s;
+}
+.btn-reset:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ===== CONTENTEDITABLE STYLES ===== */
+[contenteditable] {
+  outline: none;
+  cursor: text;
+  transition: background 0.2s, box-shadow 0.2s;
+  border-radius: 4px;
+  padding: 1px 3px;
+  margin: -1px -3px;
+}
+[contenteditable]:hover {
+  background: rgba(167,139,250,0.1);
+  box-shadow: 0 0 0 2px rgba(167,139,250,0.3);
+}
+[contenteditable]:focus {
+  background: rgba(167,139,250,0.15);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* ===== PRINT ===== */
+@media print {
+  nav, .editor-header, .editor-hint, .editor-actions, .orb, body::before { display: none !important; }
+  body { background: white !important; }
+  .editor-page { display: block !important; padding: 0; }
+  .editor-canvas { border: none; background: white; box-shadow: none; }
+}
+
+/* ===== HOMEPAGE HIDE when editor active ===== */
+#bc1:target ~ .homepage,
+#bc2:target ~ .homepage,
+#bc3:target ~ .homepage,
+#bd1:target ~ .homepage,
+#bd2:target ~ .homepage,
+#rv1:target ~ .homepage,
+#ei1:target ~ .homepage,
+#ei2:target ~ .homepage,
+#ty1:target ~ .homepage,
+#ty2:target ~ .homepage { display: none; }
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 2.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+footer span {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 600;
+}
+
+/* ===== PULSE ANIMATION ON BADGES ===== */
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(167,139,250,0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(167,139,250,0); }
+}
+.hero-badge { animation: fadeUp 0.8s ease 0.2s both, pulse 3s ease 2s infinite; }
+
+/* ===== SHIMMER on cards ===== */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ===== SCROLL ANIMATION ===== */
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.category-group { animation: revealUp 0.7s ease both; }
+.category-group:nth-child(1) { animation-delay: 0.1s; }
+.category-group:nth-child(2) { animation-delay: 0.2s; }
+.category-group:nth-child(3) { animation-delay: 0.3s; }
+.category-group:nth-child(4) { animation-delay: 0.4s; }
+.category-group:nth-child(5) { animation-delay: 0.5s; }
+
+/* ========================================
+   CARD DESIGNS (inline styles for editors)
+   ======================================== */
+
+/* Business Card 1 - Classic White */
+.card-bc1 {
+  width: 340px;
+  background: white;
+  border-radius: 14px;
+  padding: 2rem;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+  position: relative;
+  overflow: hidden;
+  color: #1a1a2e;
+}
+.card-bc1::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #6c63ff, #f472b6);
+}
+.card-bc1 .name { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.2rem; color: #1a1a2e; }
+.card-bc1 .role { font-size: 0.78rem; color: #6c63ff; font-weight: 600; letter-spacing: 0.06em; margin-bottom: 1.3rem; }
+.card-bc1 .divider { height: 1px; background: #f0f0f0; margin-bottom: 1.3rem; }
+.card-bc1 .info { font-size: 0.78rem; color: #555; line-height: 2.1; }
+
+/* Business Card 2 - Dark Pro */
+.card-bc2 {
+  width: 340px;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  border-radius: 14px;
+  padding: 2rem;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 8px 40px rgba(108,99,255,0.3);
+  border: 1px solid rgba(167,139,250,0.2);
+  position: relative;
+  overflow: hidden;
+  color: white;
+}
+.card-bc2::after {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 150px; height: 150px;
+  background: radial-gradient(circle, rgba(167,139,250,0.2), transparent);
+  border-radius: 50%;
+}
+.card-bc2 .accent-bar { width: 45px; height: 3px; background: linear-gradient(90deg,#a78bfa,#f472b6); border-radius:2px; margin-bottom: 1rem; }
+.card-bc2 .name { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.2rem; }
+.card-bc2 .role { font-size: 0.78rem; color: #a78bfa; font-weight: 600; letter-spacing: 0.06em; margin-bottom: 1.3rem; }
+.card-bc2 .info { font-size: 0.78rem; color: #bbb; line-height: 2.1; }
+
+/* Business Card 3 - Cream Serif */
+.card-bc3 {
+  width: 340px;
+  background: #faf8f4;
+  border-radius: 14px;
+  padding: 2rem;
+  font-family: Georgia, serif;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+  border: 1px solid #e8e0d0;
+  color: #2d2d2d;
+}
+.card-bc3 .name { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.2rem; }
+.card-bc3 .role { font-size: 0.68rem; color: #b08050; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; font-family: 'Inter', sans-serif; margin-bottom: 1.3rem; }
+.card-bc3 .divider { width: 100%; height: 1px; background: linear-gradient(90deg,#d4a96a,transparent); margin-bottom: 1.3rem; }
+.card-bc3 .info { font-size: 0.78rem; color: #666; line-height: 2.1; font-family: 'Inter', sans-serif; }
+
+/* Birthday 1 - Vibrant */
+.card-bd1 {
+  width: 300px;
+  background: linear-gradient(145deg, #ff6b9d, #c44dff, #4d79ff);
+  border-radius: 22px;
+  padding: 2.2rem;
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 12px 50px rgba(196,77,255,0.45);
+  position: relative;
+  overflow: hidden;
+  color: white;
+}
+.card-bd1::before { content: ''; position: absolute; top: -30px; right: -30px; width: 140px; height: 140px; background: rgba(255,255,255,0.08); border-radius: 50%; }
+.card-bd1::after { content: ''; position: absolute; bottom: -40px; left: -20px; width: 160px; height: 160px; background: rgba(255,255,255,0.05); border-radius: 50%; }
+.card-bd1 .emoji { font-size: 2.8rem; margin-bottom: 0.6rem; }
+.card-bd1 .sub { font-size: 0.72rem; color: rgba(255,255,255,0.8); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 0.4rem; }
+.card-bd1 .bname { font-size: 1.8rem; font-weight: 900; margin-bottom: 0.2rem; font-family: 'Playfair Display', serif; }
+.card-bd1 .btitle { font-size: 1rem; font-weight: 600; color: rgba(255,255,255,0.85); margin-bottom: 1.3rem; }
+.card-bd1 .details { background: rgba(255,255,255,0.15); border-radius: 12px; padding: 0.9rem; font-size: 0.78rem; line-height: 2.1; backdrop-filter: blur(4px); }
+
+/* Birthday 2 - Gold Elegant */
+.card-bd2 {
+  width: 300px;
+  background: linear-gradient(145deg, #1a0a00, #2d1500);
+  border-radius: 22px;
+  padding: 2.2rem;
+  text-align: center;
+  font-family: Georgia, serif;
+  box-shadow: 0 12px 50px rgba(251,191,36,0.2);
+  border: 1px solid rgba(251,191,36,0.3);
+  color: white;
+}
+.card-bd2 .tag { font-size: 0.62rem; color: #fbbf24; letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 1rem; font-family: 'Inter', sans-serif; }
+.card-bd2 .btext { font-size: 1rem; color: #f5e6c8; margin-bottom: 0.3rem; }
+.card-bd2 .bname { font-size: 2.1rem; font-weight: 900; color: #fbbf24; line-height: 1.1; margin-bottom: 0.2rem; }
+.card-bd2 .cel { font-size: 0.95rem; color: #f5e6c8; margin-bottom: 1.3rem; }
+.card-bd2 .divider { width: 50px; height: 1px; background: #fbbf24; margin: 0 auto 1.2rem; }
+.card-bd2 .details { font-size: 0.78rem; color: #d4b896; line-height: 2.1; font-family: 'Inter', sans-serif; }
+
+/* Resume */
+.card-rv1 {
+  width: 320px;
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+  color: #333;
+}
+.card-rv1 .r-header { background: linear-gradient(135deg,#1a1a2e,#6c63ff); padding: 1.5rem; color: white; }
+.card-rv1 .r-name { font-size: 1.3rem; font-weight: 800; }
+.card-rv1 .r-role { font-size: 0.72rem; color: rgba(255,255,255,0.7); letter-spacing: 0.08em; margin-top: 0.2rem; }
+.card-rv1 .r-body { padding: 1.3rem; font-size: 0.75rem; }
+.card-rv1 .r-section { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #6c63ff; margin: 0.9rem 0 0.4rem; }
+.card-rv1 .r-item { color: #444; line-height: 1.8; margin-bottom: 0.3rem; }
+.card-rv1 .skill-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+.card-rv1 .skill { background: #f0eeff; color: #6c63ff; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.68rem; font-weight: 600; }
+
+/* Eid 1 */
+.card-ei1 {
+  width: 300px;
+  background: linear-gradient(160deg, #0a2e1a, #051a0d);
+  border-radius: 22px;
+  padding: 2.2rem;
+  text-align: center;
+  font-family: Georgia, serif;
+  box-shadow: 0 12px 50px rgba(52,211,153,0.2);
+  border: 1px solid rgba(52,211,153,0.25);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.card-ei1::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg,transparent,#34d399,transparent); }
+.card-ei1 .moon { font-size: 2rem; margin-bottom: 0.5rem; }
+.card-ei1 .e-title { font-size: 2rem; font-weight: 900; color: #34d399; margin-bottom: 0.2rem; }
+.card-ei1 .e-arabic { font-size: 1.1rem; color: #fbbf24; margin-bottom: 1rem; font-family: 'Inter', sans-serif; }
+.card-ei1 .divider { width: 40px; height: 1px; background: rgba(52,211,153,0.4); margin: 0 auto 1rem; }
+.card-ei1 .e-msg { font-size: 0.8rem; color: #aaa; line-height: 1.9; font-family: 'Inter', sans-serif; }
+.card-ei1 .e-from { margin-top: 1rem; font-size: 0.72rem; color: #34d399; font-family: 'Inter', sans-serif; }
+
+/* Eid 2 - Ramadan */
+.card-ei2 {
+  width: 300px;
+  background: linear-gradient(160deg, #1e1040, #0d0a2e);
+  border-radius: 22px;
+  padding: 2.2rem;
+  text-align: center;
+  font-family: Georgia, serif;
+  box-shadow: 0 12px 50px rgba(167,139,250,0.25);
+  border: 1px solid rgba(167,139,250,0.2);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.card-ei2::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg,transparent,#a78bfa,transparent); }
+.card-ei2 .tag { font-size: 0.62rem; color: #a78bfa; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.8rem; font-family: 'Inter', sans-serif; }
+.card-ei2 .r-title { font-size: 2rem; font-weight: 900; color: #a78bfa; margin-bottom: 0.1rem; }
+.card-ei2 .r-sub { font-size: 1.1rem; font-weight: 700; color: #c4b5fd; margin-bottom: 0.3rem; }
+.card-ei2 .r-arabic { font-size: 1rem; color: #fbbf24; margin-bottom: 1rem; font-family: 'Inter', sans-serif; }
+.card-ei2 .r-msg { font-size: 0.78rem; color: #aaa; line-height: 1.9; font-family: 'Inter', sans-serif; }
+
+/* Thank You 1 */
+.card-ty1 {
+  width: 300px;
+  background: linear-gradient(145deg, #0f2440, #1e3a5f);
+  border-radius: 22px;
+  padding: 2.5rem;
+  text-align: center;
+  font-family: Georgia, serif;
+  box-shadow: 0 12px 50px rgba(96,165,250,0.2);
+  border: 1px solid rgba(96,165,250,0.15);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.card-ty1::before { content: ''; position: absolute; top: -40px; right: -40px; width: 150px; height: 150px; background: radial-gradient(circle,rgba(96,165,250,0.15),transparent); border-radius: 50%; }
+.card-ty1 .t-tag { font-size: 0.62rem; color: #60a5fa; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.6rem; font-family: 'Inter', sans-serif; }
+.card-ty1 .t-big { font-size: 3rem; font-weight: 900; line-height: 1; }
+.card-ty1 .t-you { font-size: 2rem; font-weight: 700; color: #93c5fd; margin-bottom: 1rem; }
+.card-ty1 .divider { width: 40px; height: 1px; background: rgba(96,165,250,0.4); margin: 0 auto 1rem; }
+.card-ty1 .t-msg { font-size: 0.78rem; color: #aaa; line-height: 1.9; font-family: 'Inter', sans-serif; }
+.card-ty1 .t-from { margin-top: 1rem; font-size: 0.72rem; color: #60a5fa; font-family: 'Inter', sans-serif; }
+
+/* Thank You 2 - Gold */
+.card-ty2 {
+  width: 300px;
+  background: linear-gradient(145deg, #2d1500, #1a0a00);
+  border-radius: 22px;
+  padding: 2.5rem;
+  text-align: center;
+  font-family: Georgia, serif;
+  box-shadow: 0 12px 50px rgba(251,191,36,0.15);
+  border: 1px solid rgba(251,191,36,0.2);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.card-ty2::before { content: ''; position: absolute; top: -40px; left: -40px; width: 150px; height: 150px; background: radial-gradient(circle,rgba(251,191,36,0.1),transparent); border-radius: 50%; }
+.card-ty2 .t-tag { font-size: 0.62rem; color: #fbbf24; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.6rem; font-family: 'Inter', sans-serif; }
+.card-ty2 .t-big { font-size: 3rem; font-weight: 900; line-height: 1; }
+.card-ty2 .t-you { font-size: 2rem; font-weight: 700; color: #fbbf24; margin-bottom: 1rem; }
+.card-ty2 .divider { width: 40px; height: 1px; background: rgba(251,191,36,0.4); margin: 0 auto 1rem; }
+.card-ty2 .t-msg { font-size: 0.78rem; color: #c8a882; line-height: 1.9; font-family: 'Inter', sans-serif; }
+.card-ty2 .t-from { margin-top: 1rem; font-size: 0.72rem; color: #fbbf24; font-family: 'Inter', sans-serif; }
+</style>
+</head>
+<body>
+
+<!-- ORBS -->
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<!-- ===================== EDITOR PAGES ===================== -->
+
+<!-- BC1 Editor -->
+<div class="editor-page" id="bc1">
+  <div class="editor-header">
+    <a href="#" class="back-btn">← Back to Templates</a>
+    <h2 class="editor-title">Classic White Business Card</h2>
+  </div>
+  <div class="editor-hint">✏️ Click on any text below to edit it directly!</div>
+  <div class="editor-canvas bg-bc1" style="min-height:420px">
+    <div class="card-bc1">
+      <div class="name" contenteditable="true">Sara Ahmed</div>
+      <div class="role" contenteditable="true">Marketing Manager</div>
+      <div class="divider"></div>
+      <div class="info">
+        📞 <span contenteditable="true">0300-1234567</span><br>
+        ✉️ <span contenteditable="true">sara@company.com</span><br>
+        🌐 <span contenteditable="true">www.company.com</span><br>
+        📍 <span contenteditable="true">Karachi, Pakistan</span>
+      </div>
+    </div>
+  </div>
+  <div class="editor-actions">
+    <a href="#bc1" class="btn-reset">↺ Reset</a>
+    <a href="javascript:window.print()" class="btn-print">🖨️ Print / Save</a>
+  </div>
+</div>
+
+<!-- BC2 Editor -->
+<div class="editor-page" id="bc2">
+  <div class="editor-header">
+    <a href="#" class="back-btn">← Back to Templates</a>
+    <h2 class="editor-title">Dark Elegant Business Card</h2>
+  </div>
+  <div class="editor-hint">✏️ Click on any text below to edit it directly!</div>
+  <div class="editor-canvas bg-bc2" style="min-height:420px">
+    <div class="card-bc2">
+      <div class="accent-bar"></div>
+      <div class="name" contenteditable="true">Ali Hassan</div>
+      <div class="role" contenteditable="true">Software Engineer</div>
+      <div class="info">
+        📞 <span contenteditable="true">0321-9876543</span><br>
+        ✉️ <span contenteditable="true">ali@techco.com</span><br>
+        🌐 <span contenteditable="true">www.techco.com</span><br>
+        📍 <span contenteditable="true">Karachi, Pakistan</span>
+      </div>
+    </div>
+  </div>
+  <div class="editor-actions">
+    <a href="#bc2" class="btn-reset">↺ Reset</a>
+    <a href="javascript:window.print()" class="btn-print">🖨️ Print / Save</a>
+  </div>
+</div>
+
+<!-- BC3 Editor -->
+<div class="editor-page" id="bc3">
+  <div class="editor-header">
+    <a href="#" class="back-btn">← Back to Templates</a>
+    <h2 class="editor-title">Minimal Cream Business Card</h2>
+  </div>
+  <div class="editor-hint">✏️ Click on any text below to edit it directly!</div>
+  <div class="editor-canvas bg-bc3" style="min-height:420px">
+    <div class="card-bc3">
+      <div class="name" contenteditable="true">Zara Khan</div>
+      <div class="role" contenteditable="true">Creative Director</div>
+      <div class="divider"></div>
+      <div class="info">
+        📞 <span contenteditable="true">0333-5556789</span><br>
+        ✉️ <span contenteditable="true">zara@studio.com</span><br>
+        📍 <span contenteditable="true">Karachi, Pakistan</span>
+      </div>
+    </div>
+  </div>
+  <div class="editor-actions">
+    <a href="#bc3" class="btn-reset">↺ Reset</a>
+    <a href="javascript:window.print()" class="btn-print">🖨️ Print / Save</a>
+  </div>
+</div>
+
+<!-- BD1 Editor -->
+<div class="editor-page" id="bd1">
+  <div class="editor-header">
+    <a href="#" class="back-btn">← Back to Templates</a>
+    <h2 class="editor-title">Vibrant Birthday Invitation</h2>
+  </div>
+  <div class="editor-hint">✏️ Click on any text below to edit it directly!</div>
+  <div class="editor-canvas bg-bd1" style="min-height:420px">
+    <div class="card-bd1">
+      <div class="emoji">🎉</div>
+      <div class="sub" contenteditable="true">You're Invited!</div>
+      <div class="bname" contenteditable="true">Amna's</div>
+      <div class="btitle" contenteditable="true">Birthday Bash 🎂</div>
+      <div class="details">
+        📅 <span contenteditable="true">Saturday, July 5, 2025</span><br>
+        📍 <span contenteditable="true">City View Restaurant, Karachi</span><br>
+        🕕 <span contenteditable="true">6:00 PM onwards</span>
+      </div>
+    </div>
+  </div>
+  <div class="editor-actions">
+    <a href="#bd1" class="btn-reset">↺ Reset</a>
+    <a href="javascript:window.print()" class="btn-print">🖨️ Print / Save</a>
+  </div>
+</div>
+
+<!-- BD2 Editor -->
+<div class="editor-page" id="bd2">
+  <div class="editor-header">
+    <a href="#" class="back-btn">← Back to Templates</a>
+    <h2 class="editor-title">Golden Elegant Birthday Invitation</h2>
+  </div>
+  <div class="editor-hint">✏️ Click on any text below to edit it directly!</div>
+  <div class="editor-canvas bg-bd2" style="min-height:420px">
+    <div class="card-bd2">
+      <div class="tag">✦ An Invitation ✦</div>
+      <div class="btext" contenteditable="true">Please join us to celebrate</div>
+      <div class="bname" contenteditable="true">Hamza's</div>
+      <div class="cel" contenteditable="true">Birthday Celebration 🎂</div>
+      <div class="divider"></div>
+      <div class="details">
+        📅 <span contenteditable="true">June 20 | 7:00 PM</span><br>
+        📍 <span contenteditable="true">Grand Hall, Karachi</span><br>
+        📞 RSVP: <span contenteditable="true">0300-0000000</span>
+      </div>
+    </div>
+  </div>
+  <div class="editor-actions">
+    <a href="#bd2" class="btn-reset">↺ Reset</a>
+    <a href="javascript:window.print()" class="btn-print">🖨️ Print / Save</a>
+  </div>
+</div>
+
+<!-- RV1 Editor -->
+<div class="editor-page" id="rv1">
+  <div class="editor-header">
+    <a href="#" class="back-btn">← Back to Templates</a>
+    <h2 class="editor-title">Clean Professional Resume</h2>
+  </div>
+  <div class="editor-hint">✏️ Click on any text below to edit it directly!</div>
+  <div class="editor-canvas bg-rv1" style="min-height:420px">
+    <div class="card-rv1">
+      <div class="r-header">
+        <div class="r-name" contenteditable="true">Fatima Malik</div>
+        <div class="r-role" contenteditable="true">FRONTEND DEVELOPER</div>
+      </div>
+      <div class="r-body">
+        <div class="r-section">Education</div>
+        <div class="r-item" contenteditable="true">BS Computer Science — FAST NUCES (2021–2025)</div>
+        <div class="r-section">Skills</div>
+        <div class="skill-tags">
+          <span class="skill" contenteditable="true">HTML</span>
+          <span class="skill" contenteditable="true">CSS</span>
+          <span class="skill" contenteditable="true">JavaScript</span>
+          <span class="skill" contenteditable="true">React</span>
+          <span class="skill" contenteditable="true">Figma</span>
+        </div>
+        <div class="r-section">Experience</div>
+        <div class="r-item" contenteditable="true">Intern — TechCo Solutions (2024)</div>
+        <div class="r-section">Contact</div>
+        <div class="r-item">
+          📞 <span contenteditable="true">0312-3456789</span> &nbsp;|&nbsp;
+          ✉️ <span contenteditable="true">fatima@mail.com</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="editor-actions">
+    <a href="#rv1" class="btn-reset">↺ Reset</a>
+    <a href="javascript:window.print()" class="btn-print">🖨️ Print / Save</a>
+  </div>
+</div>
+
+<!-- EI1 Editor -->
+<div class="editor-page" id="ei1">
+  <div class="editor-header">
+    <a href="#" class="back-btn">← Back to Templates</a>
+    <h2 class="editor-title">Eid Mubarak Card</h2>
+  </div>
+  <div class="editor-hint">✏️ Click on any text below to edit it directly!</div>
+  <div class="editor-canvas bg-ei1" style="min-height:420px">
+    <div class="card-ei1">
+      <div class="moon">☽</div>
+      <div class="e-title" contenteditable="true">Eid Mubarak</div>
+      <div class="e-arabic" contenteditable="true">عيد مبارك</div>
+      <div class="divider"></div>
+      <div class="e-msg" contenteditable="true">Wishing you and your family a blessed Eid filled with joy, peace and happiness.</div>
+      <div class="e-from" contenteditable="true">— The Ahmed Family 🌙</div>
+    </div>
+  </div>
+  <div class="editor-actions">
+    <a href="#ei1" class="btn-reset">↺ Reset</a>
+    <a href="javascript:window.print()" class="btn-print">🖨️ Print / Save</a>
+  </div>
+</div>
+
+<!-- EI2 Editor -->
+<div class="editor-page" id="ei2">
+  <div class="editor-header">
+    <a href="#" class="back-btn">← Back to Templates</a>
+    <h2 class="editor-title">Ramadan Kareem Card</h2>
+  </div>
+  <div class="editor-hint">✏️ Click on any text below to edit it directly!</div>
+  <div class="editor-canvas bg-ei2" style="min-height:420px">
+    <div class="card-ei2">
+      <div class="tag">🌙 Holy Month 🌙</div>
+      <div class="r-title" contenteditable="true">Ramadan</div>
+      <div class="r-sub" contenteditable="true">Kareem</div>
+      <div class="r-arabic" contenteditable="true">رمضان كريم</div>
+      <div class="r-msg" contenteditable="true">May this holy month bring peace, blessings and mercy to you and your loved ones.</div>
+    </div>
+  </div>
+  <div class="editor-actions">
+    <a href="#ei2" class="btn-reset">↺ Reset</a>
+    <a href="javascript:window.print()" class="btn-print">🖨️ Print / Save</a>
+  </div>
+</div>
+
+<!-- TY1 Editor -->
+<div class="editor-page" id="ty1">
+  <div class="editor-header">
+    <a href="#" class="back-btn">← Back to Templates</a>
+    <h2 class="editor-title">Blue Gratitude Card</h2>
+  </div>
+  <div class="editor-hint">✏️ Click on any text below to edit it directly!</div>
+  <div class="editor-canvas bg-ty1" style="min-height:420px">
+    <div class="card-ty1">
+      <div class="t-tag">From the heart</div>
+      <div class="t-big">Thank</div>
+      <div class="t-you">You!</div>
+      <div class="divider"></div>
+      <div class="t-msg" contenteditable="true">Your kindness means more than words can say. We are truly grateful for everything you have done.</div>
+      <div class="t-from" contenteditable="true">— With love & appreciation 💙</div>
+    </div>
+  </div>
+  <div class="editor-actions">
+    <a href="#ty1" class="btn-reset">↺ Reset</a>
+    <a href="javascript:window.print()" class="btn-print">🖨️ Print / Save</a>
+  </div>
+</div>
+
+<!-- TY2 Editor -->
+<div class="editor-page" id="ty2">
+  <div class="editor-header">
+    <a href="#" class="back-btn">← Back to Templates</a>
+    <h2 class="editor-title">Warm Gold Thank You Card</h2>
+  </div>
+  <div class="editor-hint">✏️ Click on any text below to edit it directly!</div>
+  <div class="editor-canvas bg-ty2" style="min-height:420px">
+    <div class="card-ty2">
+      <div class="t-tag">✦ With Gratitude ✦</div>
+      <div class="t-big">Thank</div>
+      <div class="t-you">You!</div>
+      <div class="divider"></div>
+      <div class="t-msg" contenteditable="true">From the bottom of our hearts, thank you for your kindness and support. You mean the world to us.</div>
+      <div class="t-from" contenteditable="true">— With Gratitude 🌟</div>
+    </div>
+  </div>
+  <div class="editor-actions">
+    <a href="#ty2" class="btn-reset">↺ Reset</a>
+    <a href="javascript:window.print()" class="btn-print">🖨️ Print / Save</a>
+  </div>
+</div>
+
+<!-- ===================== HOMEPAGE ===================== -->
+<div class="homepage">
+
+<!-- NAV -->
+<nav>
+  <div class="logo">CardCraft</div>
+  <ul class="nav-links">
+    <li><a href="#templates">Templates</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">✨ Beautiful Card Designer</div>
+  <h1>Design beautiful cards,<br><span class="grad">your way.</span></h1>
+  <p>Create stunning business cards, birthday invitations, resumes, Eid cards and more — pick a template and edit it instantly.</p>
+  <div class="path-buttons">
+    <a href="#templates" class="btn-primary">🎨 Browse Templates</a>
+    <a href="#about" class="btn-secondary">✦ Learn More</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Ready Templates</div></div>
+  <div class="stat"><div class="stat-num">5</div><div class="stat-label">Card Categories</div></div>
+  <div class="stat"><div class="stat-num">✏️</div><div class="stat-label">Fully Editable</div></div>
+  <div class="stat"><div class="stat-num">Free</div><div class="stat-label">Always</div></div>
+</div>
+
+<!-- TEMPLATES -->
+<section class="templates-section" id="templates">
+  <div class="section-title">
+    <h2>🎨 Browse Templates</h2>
+    <p>Click any template to open and edit it with your own details</p>
+  </div>
+
+  <div class="tabs-wrap">
+    <a href="#business" class="tab-link">🪪 Business Card</a>
+    <a href="#birthday" class="tab-link">🎂 Birthday</a>
+    <a href="#resume" class="tab-link">📋 Resume</a>
+    <a href="#eid" class="tab-link">🕌 Eid Card</a>
+    <a href="#thankyou" class="tab-link">💌 Thank You</a>
+  </div>
+
+  <!-- Business Cards -->
+  <div class="category-group" id="business">
+    <div class="category-label">🪪 Business Cards</div>
+    <div class="cards-grid">
+      <a class="t-card" href="#bc1">
+        <div class="t-preview" class="t-preview bg-bc1">
+          <div style="transform:scale(0.7);transform-origin:center">
+            <div class="card-bc1"><div class="name">Sara Ahmed</div><div class="role">Marketing Manager</div><div class="divider"></div><div class="info">📞 0300-1234567<br>✉️ sara@company.com<br>🌐 www.company.com</div></div>
+          </div>
+        </div>
+        <div class="t-info"><h3>Classic White</h3><span class="t-badge">Business</span></div>
+      </a>
+      <a class="t-card" href="#bc2">
+        <div class="t-preview" class="t-preview bg-bc2">
+          <div style="transform:scale(0.7);transform-origin:center">
+            <div class="card-bc2"><div class="accent-bar"></div><div class="name">Ali Hassan</div><div class="role">Software Engineer</div><div class="info">📞 0321-9876543<br>✉️ ali@techco.com</div></div>
+          </div>
+        </div>
+        <div class="t-info"><h3>Dark Elegant</h3><span class="t-badge">Business</span></div>
+      </a>
+      <a class="t-card" href="#bc3">
+        <div class="t-preview" style="background:#f0ebe3">
+          <div style="transform:scale(0.7);transform-origin:center">
+            <div class="card-bc3"><div class="name">Zara Khan</div><div class="role">Creative Director</div><div class="divider"></div><div class="info">📞 0333-5556789<br>✉️ zara@studio.com</div></div>
+          </div>
+        </div>
+        <div class="t-info"><h3>Minimal Cream</h3><span class="t-badge">Business</span></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Birthday -->
+  <div class="category-group" id="birthday">
+    <div class="category-label">🎂 Birthday Invitations</div>
+    <div class="cards-grid">
+      <a class="t-card" href="#bd1">
+        <div class="t-preview" style="background:#1a0030">
+          <div style="transform:scale(0.65);transform-origin:center">
+            <div class="card-bd1"><div class="emoji">🎉</div><div class="sub">You're Invited!</div><div class="bname">Amna's</div><div class="btitle">Birthday Bash 🎂</div><div class="details">📅 July 5, 2025<br>📍 City View Restaurant</div></div>
+          </div>
+        </div>
+        <div class="t-info"><h3>Vibrant Party</h3><span class="t-badge">Birthday</span></div>
+      </a>
+      <a class="t-card" href="#bd2">
+        <div class="t-preview" class="t-preview bg-bd2">
+          <div style="transform:scale(0.65);transform-origin:center">
+            <div class="card-bd2"><div class="tag">✦ An Invitation ✦</div><div class="btext">Please join us</div><div class="bname">Hamza's</div><div class="cel">Birthday 🎂</div><div class="divider"></div><div class="details">📅 June 20 | 7 PM</div></div>
+          </div>
+        </div>
+        <div class="t-info"><h3>Golden Elegant</h3><span class="t-badge">Birthday</span></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Resume -->
+  <div class="category-group" id="resume">
+    <div class="category-label">📋 Resume / CV</div>
+    <div class="cards-grid">
+      <a class="t-card" href="#rv1">
+        <div class="t-preview" class="t-preview bg-rv1">
+          <div style="transform:scale(0.65);transform-origin:center">
+            <div class="card-rv1"><div class="r-header"><div class="r-name">Fatima Malik</div><div class="r-role">FRONTEND DEVELOPER</div></div><div class="r-body"><div class="r-section">Skills</div><div class="skill-tags"><span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JS</span></div></div></div>
+          </div>
+        </div>
+        <div class="t-info"><h3>Clean Professional</h3><span class="t-badge">Resume</span></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Eid -->
+  <div class="category-group" id="eid">
+    <div class="category-label">🕌 Eid / Islamic Cards</div>
+    <div class="cards-grid">
+      <a class="t-card" href="#ei1">
+        <div class="t-preview" style="background:#020e06">
+          <div style="transform:scale(0.7);transform-origin:center">
+            <div class="card-ei1"><div class="moon">☽</div><div class="e-title">Eid Mubarak</div><div class="e-arabic">عيد مبارك</div><div class="e-msg">Wishing you a blessed Eid.</div></div>
+          </div>
+        </div>
+        <div class="t-info"><h3>Eid Mubarak Green</h3><span class="t-badge">Eid</span></div>
+      </a>
+      <a class="t-card" href="#ei2">
+        <div class="t-preview" style="background:#080614">
+          <div style="transform:scale(0.7);transform-origin:center">
+            <div class="card-ei2"><div class="tag">🌙 Holy Month 🌙</div><div class="r-title">Ramadan</div><div class="r-sub">Kareem</div><div class="r-arabic">رمضان كريم</div></div>
+          </div>
+        </div>
+        <div class="t-info"><h3>Ramadan Kareem</h3><span class="t-badge">Eid</span></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Thank You -->
+  <div class="category-group" id="thankyou">
+    <div class="category-label">💌 Thank You Cards</div>
+    <div class="cards-grid">
+      <a class="t-card" href="#ty1">
+        <div class="t-preview" style="background:#020d1a">
+          <div style="transform:scale(0.7);transform-origin:center">
+            <div class="card-ty1"><div class="t-tag">From the heart</div><div class="t-big">Thank</div><div class="t-you">You!</div><div class="t-msg">Your kindness means the world.</div></div>
+          </div>
+        </div>
+        <div class="t-info"><h3>Blue Gratitude</h3><span class="t-badge">Thank You</span></div>
+      </a>
+      <a class="t-card" href="#ty2">
+        <div class="t-preview" class="t-preview bg-ty2">
+          <div style="transform:scale(0.7);transform-origin:center">
+            <div class="card-ty2"><div class="t-tag">✦ With Gratitude ✦</div><div class="t-big">Thank</div><div class="t-you">You!</div><div class="t-msg">Thank you for your kindness.</div></div>
+          </div>
+        </div>
+        <div class="t-info"><h3>Warm Gold</h3><span class="t-badge">Thank You</span></div>
+      </a>
+    </div>
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+<section style="max-width:800px;margin:0 auto 5rem;padding:0 2rem;text-align:center" id="about">
+  <div class="section-title">
+    <h2>✦ How It Works</h2>
+    <p>Three simple steps to your perfect card</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:2rem;text-align:center;transition:transform 0.3s,border-color 0.3s" onmouseover="this.style.transform='translateY(-6px)';this.style.borderColor='var(--accent)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+      <div style="font-size:2.5rem;margin-bottom:1rem">🎨</div>
+      <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem">Pick a Template</h3>
+      <p style="color:var(--muted);font-size:0.85rem;line-height:1.7">Browse our beautiful collection of ready-made card designs</p>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:2rem;text-align:center;transition:transform 0.3s,border-color 0.3s" onmouseover="this.style.transform='translateY(-6px)';this.style.borderColor='var(--accent2)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+      <div style="font-size:2.5rem;margin-bottom:1rem">✏️</div>
+      <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem">Edit Your Details</h3>
+      <p style="color:var(--muted);font-size:0.85rem;line-height:1.7">Click on any text and type your own name, details & message</p>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:2rem;text-align:center;transition:transform 0.3s,border-color 0.3s" onmouseover="this.style.transform='translateY(-6px)';this.style.borderColor='var(--accent3)'" onmouseover="this.style.transform='translateY(-6px)';this.style.borderColor='var(--accent3)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+      <div style="font-size:2.5rem;margin-bottom:1rem">🖨️</div>
+      <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem">Print & Save</h3>
+      <p style="color:var(--muted);font-size:0.85rem;line-height:1.7">Print your card or save it as PDF with one click</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Made with ❤️ by <span>CardCraft Studio</span> &nbsp;|&nbsp; CS1261 ICT Lab Project</p>
+</footer>
+
+</div><!-- end homepage -->
+</body>
+</html>
